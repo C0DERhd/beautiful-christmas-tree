@@ -1,0 +1,19 @@
+{
+  "rewrites": [
+    {
+      "source": "/tfjs-models/:path*",
+      "destination": "https://storage.googleapis.com/tfjs-models/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/tfjs-models/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
